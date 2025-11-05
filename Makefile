@@ -9,3 +9,5 @@ test:
 
 clean:
 	rm -f ./bin/*
+
+.PHONY: build run test clean
