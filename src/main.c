@@ -3,10 +3,13 @@
 int main(void)
 {
     char line[TSH_MAX_LINE];
+    int interactive = isatty(STDIN_FILENO);
 
     while (1) {
-        fputs("tsh$ ", stdout);
-        fflush(stdout);
+        if (interactive) {
+            fputs("tsh$ ", stdout);
+            fflush(stdout);
+        }
         if (fgets(line, sizeof(line), stdin) == NULL) {
             fputc('\n', stdout);
             break;
