@@ -6,3 +6,6 @@
 #include <unistd.h>
 
 #define TSH_MAX_LINE 4096
+#define TSH_MAX_ARGS 128
+
+size_t tsh_split(char *line, char **argv, size_t max);
