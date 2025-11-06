@@ -14,7 +14,11 @@ int main(void)
             fputc('\n', stdout);
             break;
         }
-        fputs(line, stdout);
+        char *argv[TSH_MAX_ARGS];
+        size_t n = tsh_split(line, argv, TSH_MAX_ARGS);
+        for (size_t i = 0; i < n; i++) {
+            puts(argv[i]);
+        }
     }
     return 0;
 }

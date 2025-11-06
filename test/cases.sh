@@ -1,1 +1,3 @@
-check "echo comes back" "hello" "hello"
+check "words are split" "  ls   -l  /tmp " "ls
+-l
+/tmp"
