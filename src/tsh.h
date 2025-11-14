@@ -10,3 +10,4 @@
 
 size_t tsh_split(char *line, char **argv, size_t max);
 int tsh_run(char **argv);
+int tsh_builtin(char **argv, int *quit);
