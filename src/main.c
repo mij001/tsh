@@ -15,8 +15,15 @@ int main(void)
             break;
         }
         char *argv[TSH_MAX_ARGS];
-        if (tsh_split(line, argv, TSH_MAX_ARGS) > 0) {
+        if (tsh_split(line, argv, TSH_MAX_ARGS) == 0) {
+            continue;
+        }
+        int quit = 0;
+        if (tsh_builtin(argv, &quit) < 0) {
             tsh_run(argv);
+        }
+        if (quit) {
+            break;
         }
     }
     return 0;
