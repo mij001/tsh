@@ -13,12 +13,27 @@ size_t tsh_split(char *line, char **argv, size_t max)
             break;
         }
         argv[n++] = p;
-        while (*p != '\0' && *p != ' ' && *p != '\t' && *p != '\n') {
-            p++;
+        char *out = p;
+        char quote = 0;
+        while (*p != '\0') {
+            if (quote == 0 && (*p == ' ' || *p == '\t' || *p == '\n')) {
+                break;
+            }
+            if (quote == 0 && (*p == '\'' || *p == '"')) {
+                quote = *p++;
+                continue;
+            }
+            if (quote != 0 && *p == quote) {
+                quote = 0;
+                p++;
+                continue;
+            }
+            *out++ = *p++;
         }
         if (*p != '\0') {
-            *p++ = '\0';
+            p++;
         }
+        *out = '\0';
     }
     argv[n] = NULL;
     return n;
