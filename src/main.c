@@ -4,6 +4,7 @@ int main(void)
 {
     char line[TSH_MAX_LINE];
     int interactive = isatty(STDIN_FILENO);
+    int status = 0;
 
     while (1) {
         if (interactive) {
@@ -20,12 +21,14 @@ int main(void)
             continue;
         }
         int quit = 0;
-        if (tsh_builtin(argv, &quit) < 0) {
-            tsh_run(argv);
+        int rc = tsh_builtin(argv, &quit);
+        if (rc < 0) {
+            rc = tsh_run(argv);
         }
+        status = rc;
         if (quit) {
             break;
         }
     }
-    return 0;
+    return status;
 }
