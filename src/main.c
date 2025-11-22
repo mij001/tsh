@@ -15,7 +15,8 @@ int main(void)
             break;
         }
         char *argv[TSH_MAX_ARGS];
-        if (tsh_split(line, argv, TSH_MAX_ARGS) == 0) {
+        size_t n = tsh_split(line, argv, TSH_MAX_ARGS);
+        if (n == TSH_PARSE_ERR || n == 0) {
             continue;
         }
         int quit = 0;

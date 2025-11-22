@@ -30,6 +30,10 @@ size_t tsh_split(char *line, char **argv, size_t max)
             }
             *out++ = *p++;
         }
+        if (quote != 0) {
+            fprintf(stderr, "tsh: unterminated %c quote\n", quote);
+            return TSH_PARSE_ERR;
+        }
         if (*p != '\0') {
             p++;
         }

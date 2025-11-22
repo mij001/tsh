@@ -7,3 +7,4 @@ check "cd changes directory" "cd /tmp
 pwd" "/tmp"
 check "double quotes hold spaces" 'echo "a b" c' "a b c"
 check "single quotes hold spaces" "echo 'x  y'" "x  y"
+check "unterminated quote is reported" 'echo "abc' "tsh: unterminated \" quote"
