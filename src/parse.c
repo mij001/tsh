@@ -42,3 +42,19 @@ size_t tsh_split(char *line, char **argv, size_t max)
     argv[n] = NULL;
     return n;
 }
+
+void tsh_expand(const char *in, char *out, size_t max, int status)
+{
+    size_t o = 0;
+    size_t i = 0;
+
+    while (in[i] != '\0' && o + 1 < max) {
+        if (in[i] == '$' && in[i + 1] == '?') {
+            i += 2;
+            o += (size_t)snprintf(out + o, max - o, "%d", status);
+            continue;
+        }
+        out[o++] = in[i++];
+    }
+    out[o] = '\0';
+}

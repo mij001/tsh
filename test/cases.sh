@@ -8,3 +8,7 @@ pwd" "/tmp"
 check "double quotes hold spaces" 'echo "a b" c' "a b c"
 check "single quotes hold spaces" "echo 'x  y'" "x  y"
 check "unterminated quote is reported" 'echo "abc' "tsh: unterminated \" quote"
+check "status of a good command" "true
+echo \$?" "0"
+check "status of a bad command" "false
+echo \$?" "1"

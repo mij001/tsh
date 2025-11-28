@@ -16,7 +16,9 @@ int main(void)
             break;
         }
         char *argv[TSH_MAX_ARGS];
-        size_t n = tsh_split(line, argv, TSH_MAX_ARGS);
+        char expanded[TSH_MAX_LINE];
+        tsh_expand(line, expanded, sizeof(expanded), status);
+        size_t n = tsh_split(expanded, argv, TSH_MAX_ARGS);
         if (n == TSH_PARSE_ERR || n == 0) {
             continue;
         }

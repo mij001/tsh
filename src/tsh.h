@@ -12,3 +12,4 @@
 size_t tsh_split(char *line, char **argv, size_t max);
 int tsh_run(char **argv);
 int tsh_builtin(char **argv, int *quit);
+void tsh_expand(const char *in, char *out, size_t max, int status);
