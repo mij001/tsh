@@ -12,3 +12,5 @@ check "status of a good command" "true
 echo \$?" "0"
 check "status of a bad command" "false
 echo \$?" "1"
+check "env var expands" "echo \$HOME" "$HOME"
+check "unset var is empty" "echo [\$NOPE_XYZ]" "[]"
