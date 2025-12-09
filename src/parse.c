@@ -48,8 +48,23 @@ void tsh_expand(const char *in, char *out, size_t max, int status)
 {
     size_t o = 0;
     size_t i = 0;
+    char quote = 0;
 
     while (in[i] != '\0' && o + 1 < max) {
+        if (quote == 0 && (in[i] == '\'' || in[i] == '"')) {
+            quote = in[i];
+            out[o++] = in[i++];
+            continue;
+        }
+        if (quote != 0 && in[i] == quote) {
+            quote = 0;
+            out[o++] = in[i++];
+            continue;
+        }
+        if (quote == '\'') {
+            out[o++] = in[i++];
+            continue;
+        }
         if (in[i] == '$' && in[i + 1] == '?') {
             i += 2;
             o += (size_t)snprintf(out + o, max - o, "%d", status);
