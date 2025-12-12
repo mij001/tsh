@@ -11,6 +11,9 @@ int tsh_run(char **argv)
         return 1;
     }
     if (pid == 0) {
+        if (tsh_redirect(argv) < 0) {
+            _exit(1);
+        }
         execvp(argv[0], argv);
         fprintf(stderr, "tsh: %s: not found\n", argv[0]);
         _exit(127);

@@ -16,3 +16,5 @@ check "env var expands" "echo \$HOME" "$HOME"
 check "unset var is empty" "echo [\$NOPE_XYZ]" "[]"
 check "single quotes do not expand" "echo '\$HOME'" '$HOME'
 check "double quotes do expand" "echo \"\$HOME\"" "$HOME"
+check "redirect out and read back" "echo hi > /tmp/tsh_t1
+cat /tmp/tsh_t1" "hi"
