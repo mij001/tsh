@@ -25,7 +25,7 @@ int main(void)
         int quit = 0;
         int rc = tsh_builtin(argv, &quit);
         if (rc < 0) {
-            rc = tsh_run(argv);
+            rc = tsh_pipeline(argv);
         }
         status = rc;
         if (quit) {
