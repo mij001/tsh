@@ -23,5 +23,33 @@ int tsh_pipeline(char **argv)
     if (stages == 1) {
         return tsh_run(argv);
     }
-    return 0;
+
+    int in_fd = 0;
+    for (size_t s = 0; s < stages; s++) {
+        int fd[2] = { -1, -1 };
+        if (s + 1 < stages && pipe(fd) < 0) {
+            perror("tsh: pipe");
+            return 1;
+        }
+        if (fork() == 0) {
+            if (in_fd != 0) {
+                dup2(in_fd, 0);
+            }
+            if (fd[1] != -1) {
+                dup2(fd[1], 1);
+            }
+            if (tsh_redirect(stage[s]) < 0) {
+                _exit(1);
+            }
+            execvp(stage[s][0], stage[s]);
+            fprintf(stderr, "tsh: %s: not found\n", stage[s][0]);
+            _exit(127);
+        }
+        in_fd = fd[0];
+    }
+
+    int status = 0;
+    while (wait(&status) > 0) {
+    }
+    return WIFEXITED(status) ? WEXITSTATUS(status) : 1;
 }
