@@ -15,13 +15,37 @@ static size_t split_stages(char **argv, char ***stage, size_t max)
     return n;
 }
 
+static int take_background(char **argv)
+{
+    size_t n = 0;
+    while (argv[n] != NULL) {
+        n++;
+    }
+    if (n > 0 && strcmp(argv[n - 1], "&") == 0) {
+        argv[n - 1] = NULL;
+        return 1;
+    }
+    return 0;
+}
+
 int tsh_pipeline(char **argv)
 {
     char **stage[TSH_MAX_ARGS];
+    int background = take_background(argv);
     size_t stages = split_stages(argv, stage, TSH_MAX_ARGS);
 
-    if (stages == 1) {
+    if (stages == 1 && !background) {
         return tsh_run(argv);
+    }
+    if (stages == 1) {
+        if (fork() == 0) {
+            if (tsh_redirect(argv) < 0) {
+                _exit(1);
+            }
+            execvp(argv[0], argv);
+            _exit(127);
+        }
+        return 0;
     }
 
     int in_fd = 0;
