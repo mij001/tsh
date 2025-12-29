@@ -34,9 +34,14 @@ int tsh_pipeline(char **argv)
         if (fork() == 0) {
             if (in_fd != 0) {
                 dup2(in_fd, 0);
+                close(in_fd);
             }
             if (fd[1] != -1) {
                 dup2(fd[1], 1);
+                close(fd[1]);
+            }
+            if (fd[0] != -1) {
+                close(fd[0]);
             }
             if (tsh_redirect(stage[s]) < 0) {
                 _exit(1);
@@ -44,6 +49,12 @@ int tsh_pipeline(char **argv)
             execvp(stage[s][0], stage[s]);
             fprintf(stderr, "tsh: %s: not found\n", stage[s][0]);
             _exit(127);
+        }
+        if (in_fd != 0) {
+            close(in_fd);
+        }
+        if (fd[1] != -1) {
+            close(fd[1]);
         }
         in_fd = fd[0];
     }

@@ -24,3 +24,6 @@ cat /tmp/tsh_t2" "a
 b"
 check "redirect in" "echo zz > /tmp/tsh_t3
 cat < /tmp/tsh_t3" "zz"
+check "two stage pipeline" "echo hello | cat" "hello"
+check "three stage pipeline" "printf 'a\\nb\\nc\\n' | grep -v b | tr a-z A-Z" "A
+C"
