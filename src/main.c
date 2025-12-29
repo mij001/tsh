@@ -1,4 +1,5 @@
 #include "tsh.h"
+#include <sys/wait.h>
 
 int main(void)
 {
@@ -7,6 +8,8 @@ int main(void)
     int status = 0;
 
     while (1) {
+        while (waitpid(-1, NULL, WNOHANG) > 0) {
+        }
         if (interactive) {
             fputs("tsh$ ", stdout);
             fflush(stdout);
