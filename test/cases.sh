@@ -27,3 +27,5 @@ cat < /tmp/tsh_t3" "zz"
 check "two stage pipeline" "echo hello | cat" "hello"
 check "three stage pipeline" "printf 'a\\nb\\nc\\n' | grep -v b | tr a-z A-Z" "A
 C"
+check "comment is ignored" "echo hi # trailing words" "hi"
+check "hash in quotes is kept" "echo '# not a comment'" "# not a comment"

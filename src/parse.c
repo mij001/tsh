@@ -65,6 +65,9 @@ void tsh_expand(const char *in, char *out, size_t max, int status)
             out[o++] = in[i++];
             continue;
         }
+        if (quote == 0 && in[i] == '#') {
+            break;
+        }
         if (in[i] == '$' && in[i + 1] == '?') {
             i += 2;
             o += (size_t)snprintf(out + o, max - o, "%d", status);
