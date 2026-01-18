@@ -1,11 +1,14 @@
 #include "tsh.h"
 #include <sys/wait.h>
+#include <signal.h>
 
 int main(void)
 {
     char line[TSH_MAX_LINE];
     int interactive = isatty(STDIN_FILENO);
     int status = 0;
+
+    signal(SIGINT, SIG_IGN);
 
     while (1) {
         while (waitpid(-1, NULL, WNOHANG) > 0) {

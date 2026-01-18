@@ -1,6 +1,7 @@
 #include "tsh.h"
 #include <sys/wait.h>
 #include <fcntl.h>
+#include <signal.h>
 
 int tsh_run(char **argv)
 {
@@ -11,6 +12,7 @@ int tsh_run(char **argv)
         return 1;
     }
     if (pid == 0) {
+        signal(SIGINT, SIG_DFL);
         if (tsh_redirect(argv) < 0) {
             _exit(1);
         }
