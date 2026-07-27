@@ -13,3 +13,24 @@ make build
 ```
 
 It also takes a script or a single command:
+
+```
+./bin/tsh script.tsh
+./bin/tsh -c 'echo hello | tr a-z A-Z'
+```
+
+## What it does
+
+| thing              | example                       |
+|--------------------|-------------------------------|
+| run a command      | `ls -l /tmp`                  |
+| quoting            | `echo "a b" 'c d'`            |
+| redirect out       | `echo hi > out`               |
+| append             | `echo more >> out`            |
+| redirect in        | `sort < out`                  |
+| pipes              | `cat out \| grep hi \| wc -l` |
+| background         | `sleep 10 &`                  |
+| last exit status   | `echo $?`                     |
+| environment        | `echo $HOME`                  |
+| comments           | `echo hi # ignored`           |
+| builtins           | `cd`, `exit`                  |
