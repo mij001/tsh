@@ -34,3 +34,14 @@ It also takes a script or a single command:
 | environment        | `echo $HOME`                  |
 | comments           | `echo hi # ignored`           |
 | builtins           | `cd`, `exit`                  |
+
+Single quotes do not expand, double quotes do. Ctrl-c goes to the running
+command, not to the shell.
+
+## Tests
+
+Each case feeds a script to the shell and compares what comes back.
+
+```
+make test
+```
